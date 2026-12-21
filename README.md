@@ -8,7 +8,13 @@
 
 Allows releases only when semrel is running inside Gitea Actions.
 
-This plugin is distributed as the standalone Go binary `semrel-plugin-condition-gitea-actions`. Semrel executes the binary as a subprocess, provides plugin configuration through `SEMREL_PLUGIN_*` environment variables, provides release context through `SEMREL_*` environment variables, reads standard output, and treats exit code `0` as success and any non-zero exit code as failure. Install the binary in `~/.semrel/plugins/` or anywhere on your `$PATH`.
+This plugin is distributed as the standalone Go binary
+`semrel-plugin-condition-gitea-actions`. Semrel executes the binary as a
+subprocess, provides plugin configuration through `SEMREL_PLUGIN_*` environment
+variables, provides release context through `SEMREL_*` environment variables,
+reads standard output, and treats exit code `0` as success and any non-zero exit
+code as failure. Install the binary in `~/.semrel/plugins/` or anywhere on your
+`$PATH`.
 
 ## Installation
 
@@ -20,13 +26,15 @@ go install github.com/SemRels/condition-gitea-actions/cmd/plugin@latest
 
 ### Docker
 
-Pre-built, multi-platform images (linux/amd64, linux/arm64) are published to the GitHub Container Registry on every release:
+Pre-built, multi-platform images (linux/amd64, linux/arm64) are published to the
+GitHub Container Registry on every release:
 
 ```bash
 docker pull ghcr.io/semrels/condition-gitea-actions:latest
 ```
 
-Images are signed with [cosign](https://github.com/sigstore/cosign) and include a full SBOM attestation. Verify the signature:
+Images are signed with [cosign](https://github.com/sigstore/cosign) and include
+a full SBOM attestation. Verify the signature:
 
 ```bash
 cosign verify ghcr.io/semrels/condition-gitea-actions:latest \
@@ -53,7 +61,8 @@ This plugin does not consume any `SEMREL_*` release context variables directly.
 
 ## Example behavior
 
-The plugin checks the CI environment and succeeds when `GITEA_ACTIONS=true`. Outside Gitea Actions it exits non-zero to stop the release.
+The plugin checks the CI environment and succeeds when `GITEA_ACTIONS=true`.
+Outside Gitea Actions it exits non-zero to stop the release.
 
 ## License
 
